@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ezTwitch Documentation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ez-logo.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pearl.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="docs-body">
+  <div class="app docs-app">
+    <aside class="sidebar docs-sidebar" aria-label="Documentation contents">
+      <div class="brand">
+        <img class="brand-logo" src="assets/ez-logo.svg" alt="ezTwitch">
+        <div class="brand-name">ezTwitch</div>
+      </div>
+      <nav class="docs-nav" id="docsNav" aria-label="Documentation sections">
+        <div class="nav-section-label">Start</div>
+        <a class="nav docs-nav-link on active" aria-current="location" href="#first-launch">First launch</a>
+        <div class="nav-section-label">Modes</div>
+        <a class="nav docs-nav-link" href="#stream">Watchers &amp; Chat</a>
+        <a class="nav docs-nav-link" href="#follow">Follower boost</a>
+        <a class="nav docs-nav-link" href="#autoreg">Auto-register</a>
+        <a class="nav docs-nav-link" href="#tokencheck">Token checker</a>
+        <a class="nav docs-nav-link" href="#drops">Twitch Drops</a>
+        <div class="nav-section-label">Resources</div>
+        <a class="nav docs-nav-link" href="#accounts">Accounts</a>
+        <a class="nav docs-nav-link" href="#proxies">Proxies</a>
+        <div class="nav-section-label">Help</div>
+        <a class="nav docs-nav-link" href="#errors">Errors &amp; fixes</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-divider"></div>
+      <a class="nav nav-lang docs-lang-link" id="docsLangToggle" href="ru.html" title="Switch to Russian" aria-label="Switch to Russian">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.2-3.6-8.5s1-6.1 3.6-8.5z"></path></svg>
+        <span>Russian</span>
+      </a>
+      <a class="nav nav-tg" href="https://t.me/ezzTwitch" data-external-url="https://t.me/ezzTwitch" target="_blank" rel="noopener noreferrer" aria-label="ezTwitch Telegram channel">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="m22 2-7 20-4-9-9-4Z"></path></svg>
+        <span>Telegram</span>
+      </a>
+    </aside>
+
+    <main class="content docs-main" id="docsMain">
+      <header class="header docs-header">
+        <div class="page-heading">
+          <h1 class="page-title">Documentation</h1>
+        </div>
+      </header>
+
+      <article class="page docs-page">
+        <section class="docs-section" id="first-launch">
+          <h2>First launch</h2>
+          <ol class="steps start-steps">
+            <li>
+              <p>You have launched <code>ezTwitch</code>.</p>
+            </li>
+            <li>
+              <p>The program needs proxies to work.</p>
+              <ul class="start-list">
+                <li>Open <a href="https://go.metasnode.com/eztwitch" data-external-url="https://go.metasnode.com/eztwitch">metasnode.com</a>.</li>
+                <li>Sign up.</li>
+                <li>Purchase traffic for the proxy.</li>
+                <li>
+                  <p>Get an API key in the “Profile → API key” section.</p>
+                  <figure class="shot">
+                    <img src="assets/docs/en/metasnode-key.png" alt="Metasnode profile page with the highlighted API key section and copy button">
+                  </figure>
+                </li>
+                <li>
+                  <p>Paste it into the program in the Proxies section.</p>
+                  <figure class="shot">
+                    <img src="assets/docs/en/ez-proxy-key.png" alt="ezTwitch Proxies page with the highlighted API key field">
+                  </figure>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <p>Start using the program with any feature.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="docs-section" id="stream" hidden>
+          <h2>Watchers &amp; Chat</h2>
+          <p>Boosts viewers on a Twitch stream and sends chat messages from your accounts.</p>
+
+          <h3>Connecting to a stream</h3>
+          <p>Enter a nickname or a link like <code>https://twitch.tv/channel_name</code> in the <code>Streamer</code> field and click <code>Open</code>. The channel will load, the player will start the broadcast, and the stream chat will connect on the right.</p>
+          <figure class="shot">
+            <img src="assets/docs/en/stream-open.png" alt="Streamer field and Open button on the Watchers &amp; Chat page">
+          </figure>
+
+          <h3>Boosting stream viewers</h3>
+          <p>In the <code>Accounts</code> field, specify how many accounts from the pool to launch (add accounts in the <code>Accounts</code> section first). Click <code>Launch viewers</code> to start boosting viewers.</p>
+          <figure class="shot">
+            <img src="assets/docs/en/stream-viewers.png" alt="Streamer and Accounts fields, Launch viewers button on the Watchers &amp; Chat page">
+          </figure>
+
+          <h3>Managing chat accounts</h3>
+          <p>Add accounts in the <code>Accounts</code> section; after that they will appear in the “Watchers &amp; Chat” mode.</p>
+
+          <h3>Messages</h3>
+          <ol class="steps">
+            <li>Select one or more accounts in the list on the left.</li>
+            <li>Enter text in the <code>Message text</code> field.</li>
+            <li>If needed, enable <code>Follow first</code> (if the streamer's chat requires a follow to send messages).</li>
+            <li>Set <code>Delay between messages, sec</code>.</li>
+            <li>Click <code>Send</code> to start sending messages from your accounts to the streamer's chat.</li>
+          </ol>
+
+          <p>The <code>Follow from selected accounts</code> button follows the channel from the selected accounts. If an account is not following or the channel restricts chat for new followers, a <code>Follow required</code> badge or a wait timer appears to the right of the account (after the timer ends, you can write in chat).</p>
+        </section>
+
+        <section class="docs-section" id="follow" hidden>
+          <h2>Follower boost</h2>
+          <p>Follows a channel from your accounts.</p>
+
+          <h3>Launch</h3>
+          <ol class="steps">
+            <li>Make sure the Metasnode API key is connected and the traffic balance is positive.</li>
+            <li>Open the <code>Follower boost</code> section.</li>
+            <li>In the <code>Nickname or link</code> field, specify the channel.</li>
+            <li>In the <code>Subscriptions</code> field, set the number of new follows; in the <code>Threads</code> field, set how many browsers will boost followers at the same time (the more threads, the higher the PC resource usage).</li>
+            <li>Click <code>Follow</code>.</li>
+          </ol>
+          <figure class="shot">
+            <img src="assets/docs/en/follow-page.png" alt="Follower boost page with Nickname or link, Subscriptions, Threads fields and the Follow button">
+          </figure>
+          <p class="footnote">The <code>requires challenge (phone-verification)</code> error means the account requires verification with a phone number.</p>
+        </section>
+
+        <section class="docs-section" id="autoreg" hidden>
+          <h2>Auto-register</h2>
+          <p>Creates Twitch accounts. Creating accounts requires Rambler mailboxes with IMAP enabled.</p>
+
+          <h3>Email file</h3>
+          <p>A text file (<code>.txt</code>), one email per line:</p>
+          <div class="code-block">
+            <div class="code-block-head"><span>Email file example</span><button type="button" class="btn small code-copy" data-copy="mail-format">Copy</button></div>
+            <pre><code id="mail-format">example1@rambler.ru:parol123
+example2@rambler.ru:parol456</code></pre>
+          </div>
+          <ul>
+            <li>Format: <code>email:password</code>.</li>
+            <li>Rambler mailboxes with IMAP enabled are supported.</li>
+          </ul>
+
+          <h3>Launch</h3>
+          <ol class="steps">
+            <li>Open <code>Auto-register</code> and specify the path to the email file <code>.txt</code> in the <code>Email file</code> field.</li>
+            <li>In the <code>Accounts</code> field, set the number of accounts to register.</li>
+            <li>In the <code>Threads</code> field, set the number of concurrent registrations.</li>
+            <li>Click <code>Register</code>.</li>
+          </ol>
+        </section>
+
+        <section class="docs-section" id="tokencheck" hidden>
+          <h2>Token checker</h2>
+          <p>Checks Twitch OAuth tokens and splits them into valid and invalid.</p>
+
+          <h3>Token file</h3>
+          <p>To start checking, you need a text file (<code>.txt</code>) with one token per line.</p>
+          <div class="code-block">
+            <div class="code-block-head"><span>Token file example</span></div>
+            <pre><code id="tokens-format">abcdef1234567890abcdef1234567890
+gbc1def1234567890abcdef1234567891
+b2cdef1234567890abcdef1234567892</code></pre>
+          </div>
+
+          <h3>Launch</h3>
+          <ol class="steps">
+            <li>Open <code>Token checker</code> and specify the file in the <code>Token text file</code> field.</li>
+            <li>In the <code>Threads</code> field, set how many browsers will check tokens at the same time.</li>
+            <li>Click <code>Check</code>.</li>
+          </ol>
+          <p>When finished, <code>goods.txt</code> (valid tokens) and <code>bads.txt</code> (non-working tokens) are created next to the program shortcut.</p>
+        </section>
+
+        <section class="docs-section" id="drops" hidden>
+          <h2>Twitch Drops</h2>
+          <p>Watches streams to collect Twitch Drops on selected campaigns and accounts.</p>
+
+          <h3>Campaigns</h3>
+          <ol class="steps">
+            <li>Open <code>Twitch Drops</code> and go to the <code>Drops</code> tab. At least one working account must be added in the <code>Accounts</code> section for campaigns to load.</li>
+            <li>Click <code>+</code> on a card to add the campaign to farming.</li>
+            <li>Added campaigns appear in “Active campaigns” on the <code>Home</code> tab.</li>
+          </ol>
+
+          <h3>Selecting accounts for farming</h3>
+          <ol class="steps">
+            <li>
+              <p>Choose which accounts will collect Twitch Drops by clicking the <code>+ Add</code> button.</p>
+              <figure class="shot">
+                <img src="assets/docs/en/drops-home.png" alt="Twitch Drops Home tab with the + Add button">
+              </figure>
+              <figure class="shot">
+                <img src="assets/docs/en/drops-settings.png" alt="Twitch Drops Launch settings window with account selection and the Wait for stream checkbox">
+              </figure>
+            </li>
+            <li>
+              <p>Enable <code>Wait for stream</code> if the account should wait for the streamer to go live instead of skipping the campaign.</p>
+            </li>
+            <li>
+              <p>In the “acc.” counter on an active campaign card, set the number of selected accounts.</p>
+              <figure class="shot">
+                <img src="assets/docs/en/drops-count.png" alt="Account counter on an active Twitch Drops campaign card">
+              </figure>
+            </li>
+          </ol>
+
+          <h3>Launch</h3>
+          <p>Click <code>Start</code>. If there are active streams for the selected campaigns, viewing will start from the selected accounts.</p>
+
+          <h3>Other tabs</h3>
+          <ul>
+            <li><code>Ready</code>: accounts with completed campaigns.</li>
+            <li><code>Inventory</code>: a list of all accounts. Clicking an account checks which Twitch Drops it has already claimed or the campaign collection progress.</li>
+          </ul>
+        </section>
+
+        <section class="docs-section" id="accounts" hidden>
+          <h2>Accounts</h2>
+          <p>Here you load OAuth tokens for all modes to work.</p>
+
+          <h3>Adding</h3>
+          <p>Paste tokens into the “OAuth tokens” field, one per line, and click <code>Add</code>.</p>
+        </section>
+
+        <section class="docs-section" id="proxies" hidden>
+          <h2>Proxies</h2>
+          <p>All modes work through Metasnode proxies.</p>
+
+          <h3>API key</h3>
+          <p>Sign up at <a href="https://go.metasnode.com/eztwitch" data-external-url="https://go.metasnode.com/eztwitch">metasnode.com</a> and top up your traffic balance. If the balance is zero, top up your account, copy the API key from the “Profile → API key” section on the website and paste it into the program.</p>
+          <p>After you paste the API key, proxies will be pulled automatically. You do not need to change anything if you do not want to deal with proxy settings. If you are an “Advanced” user, read the proxy settings documentation below.</p>
+
+          <h3>Connection parameters (for advanced users)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Field</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td>Gateway</td><td>France, USA, Singapore (choose the closest to your location, then the ping to the proxy will be lower).</td></tr>
+                <tr><td>Country</td><td>The IP will be from the selected country.</td></tr>
+                <tr><td>Region</td><td>Region of the selected country.</td></tr>
+                <tr><td>City</td><td>City inside the selected country.</td></tr>
+                <tr><td>ASN</td><td>Provider.</td></tr>
+                <tr><td>Session</td><td><code>Sticky</code> keeps one IP for a set time, <code>Rotating</code> changes IP on every request.</td></tr>
+                <tr><td>Lifetime, min</td><td><code>Sticky</code> session duration.</td></tr>
+                <tr><td>Protocol</td><td><code>HTTP</code> or <code>SOCKS5</code>.</td></tr>
+                <tr><td>OS</td><td>IP addresses of devices with the selected operating system.</td></tr>
+                <tr><td>UDP</td><td>Required for stable voice and video calls and online games. Without it, these services may work with errors or be unavailable.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="errors" hidden>
+          <h2>Errors &amp; fixes</h2>
+          <div class="note">
+            <p><strong>Problem:</strong> Not all accounts are counted as Twitch viewers</p>
+            <p><strong>Solution:</strong> Some accounts do not appear in the stream's viewer statistics; change the accounts</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+              <tbody>
+                <tr><td>“Metasnode API key is not set. Automatic actions without a proxy are prohibited”</td><td>Open <code>Proxies</code> and paste the API key.</td></tr>
+                <tr><td>“Your proxy has 0 MB , operation cannot continue.”</td><td>Top up your balance in the Metasnode dashboard and click <code>Connect</code>.</td></tr>
+                <tr><td>“Invalid API key.” / “Not enough traffic on the API key.”</td><td>Check the key and balance in the Metasnode dashboard.</td></tr>
+                <tr><td>“Connect Metasnode proxy first” / “Not enough proxy reserve. Refresh proxies”</td><td>Open <code>Proxies</code>, click <code>Refresh</code>, then <code>Connect</code>; check the balance.</td></tr>
+                <tr><td>“No accounts in the pool” / “No accounts”</td><td>Add tokens in the <code>Accounts</code> section.</td></tr>
+                <tr><td>“IMAP did not accept the email” / “Invalid login or password”</td><td>The email service must be Rambler with IMAP enabled.</td></tr>
+                <tr><td>“The code was not received by email”</td><td>The Twitch email did not arrive within 180 seconds. Check IMAP access to the mailbox or change the emails.</td></tr>
+                <tr><td>“Confirmation code not accepted”</td><td>Auto-register will retry on another proxy.</td></tr>
+                <tr><td>“Kasada rejected registration”</td><td>The attempt will be retried on another proxy.</td></tr>
+                <tr><td>“requires challenge (phone-verification)”</td><td>Twitch requires a linked phone. Retries for the account stop; use another account or Twitch channel.</td></tr>
+                <tr><td>“failed integrity check”</td><td>Twitch considered the program a bot. Try again.</td></tr>
+                <tr><td>“ruyijs named-pipe operation timed out”</td><td>Retry the launch, refresh proxies and close programs that change internet traffic. Also occurs on low-end PCs.</td></tr>
+                <tr><td>“600 second limit exceeded, process stopped”</td><td>Reduce the number of threads or accounts, refresh proxies and try again.</td></tr>
+                <tr><td>“Select a channel first” / “Enter a nickname or link”</td><td>Fill in the channel field on the mode page.</td></tr>
+                <tr><td>“Add campaigns in the ‘Drops’ tab”</td><td>Add campaigns on the <code>Drops</code> tab with the <code>+</code> button.</td></tr>
+                <tr><td>“Select accounts for farming”</td><td>Select accounts in the Drops launch settings.</td></tr>
+                <tr><td>“Specify the number of accounts for campaigns”</td><td>Increase the “acc.” counter on an active campaign card.</td></tr>
+                <tr><td>“Email file must be .txt” / “No tokens in file”</td><td>Specify a <code>.txt</code> file and check the line format.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+  <script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Документация ezTwitch</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ez-logo.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="pearl.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body class="docs-body">
+  <div class="app docs-app">
+    <aside class="sidebar docs-sidebar" aria-label="Оглавление документации">
+      <div class="brand">
+        <img class="brand-logo" src="assets/ez-logo.svg" alt="ezTwitch">
+        <div class="brand-name">ezTwitch</div>
+      </div>
+      <nav class="docs-nav" id="docsNav" aria-label="Разделы документации">
+        <div class="nav-section-label">Начало</div>
+        <a class="nav docs-nav-link on active" aria-current="location" href="#first-launch">Первый запуск</a>
+        <div class="nav-section-label">Режимы</div>
+        <a class="nav docs-nav-link" href="#stream">Зрители и Чат</a>
+        <a class="nav docs-nav-link" href="#follow">Накрутка подписчиков</a>
+        <a class="nav docs-nav-link" href="#autoreg">Авторегер</a>
+        <a class="nav docs-nav-link" href="#tokencheck">Чекер токенов</a>
+        <a class="nav docs-nav-link" href="#drops">Twitch Drops</a>
+        <div class="nav-section-label">Ресурсы</div>
+        <a class="nav docs-nav-link" href="#accounts">Аккаунты</a>
+        <a class="nav docs-nav-link" href="#proxies">Прокси</a>
+        <div class="nav-section-label">Справка</div>
+        <a class="nav docs-nav-link" href="#errors">Ошибки и решения</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-divider"></div>
+      <a class="nav nav-lang docs-lang-link" id="docsLangToggle" href="index.html" title="Switch to English" aria-label="Switch to English">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.2-3.6-8.5s1-6.1 3.6-8.5z"></path></svg>
+        <span>English</span>
+      </a>
+      <a class="nav nav-tg" href="https://t.me/ezzTwitch" data-external-url="https://t.me/ezzTwitch" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал ezTwitch">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="m22 2-7 20-4-9-9-4Z"></path></svg>
+        <span>Telegram</span>
+      </a>
+    </aside>
+
+    <main class="content docs-main" id="docsMain">
+      <header class="header docs-header">
+        <div class="page-heading">
+          <h1 class="page-title">Документация</h1>
+        </div>
+      </header>
+
+      <article class="page docs-page">
+        <section class="docs-section" id="first-launch">
+          <h2>Первый запуск</h2>
+          <ol class="steps start-steps">
+            <li>
+              <p>Вы запустили <code>ezTwitch</code>.</p>
+            </li>
+            <li>
+              <p>Для работы программы нужны прокси.</p>
+              <ul class="start-list">
+                <li>Откройте сайт <a href="https://go.metasnode.com/eztwitch" data-external-url="https://go.metasnode.com/eztwitch">metasnode.com</a>.</li>
+                <li>Зарегистрируйтесь.</li>
+                <li>Приобретите трафик для прокси.</li>
+                <li>
+                  <p>Получите API-ключ, он находится в разделе «Профиль → API-ключ».</p>
+                  <figure class="shot">
+                    <img src="assets/docs/metasnode-key.png" alt="Страница профиля Metasnode с выделенным разделом Ключ API и кнопкой копирования">
+                  </figure>
+                </li>
+                <li>
+                  <p>Вставьте его в программу в раздел Прокси.</p>
+                  <figure class="shot">
+                    <img src="assets/docs/ez-proxy-key.png" alt="Страница Прокси в ezTwitch с выделенным полем API ключ">
+                  </figure>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <p>Начинайте работу программы с любой функцией.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="docs-section" id="stream" hidden>
+          <h2>Зрители и Чат</h2>
+          <p>Запускает накрутку зрителей на Twitch-стрим и отправляет сообщения в чат с ваших аккаунтов.</p>
+
+          <h3>Подключение на стрим</h3>
+          <p>Введите ник или ссылку вида <code>https://twitch.tv/имя_канала</code> в поле <code>Стример</code> и нажмите <code>Открыть</code>. Канал подгрузится, плеер загрузит трансляцию, справа подключится чат трансляции.</p>
+          <figure class="shot">
+            <img src="assets/docs/stream-open.png" alt="Поле Стример и кнопка Открыть на странице Зрители и Чат">
+          </figure>
+
+          <h3>Накрутка зрителей на стрим</h3>
+          <p>В поле <code>Аккаунтов</code> укажите, сколько аккаунтов из пула запустить (заранее добавьте аккаунты в разделе <code>Аккаунты</code>). Нажмите <code>Запустить зрителей</code>, начнётся накрутка зрителей.</p>
+          <figure class="shot">
+            <img src="assets/docs/stream-viewers.png" alt="Поля Стример и Аккаунтов, кнопка Запустить зрителей на странице Зрители и Чат">
+          </figure>
+
+          <h3>Управление аккаунтами в чате</h3>
+          <p>Добавьте аккаунты в разделе <code>Аккаунты</code>, после этого они появятся в режиме «Зрители и Чат».</p>
+
+          <h3>Сообщения</h3>
+          <ol class="steps">
+            <li>Отметьте один или несколько аккаунтов в списке слева.</li>
+            <li>Введите текст в поле <code>Текст сообщения</code>.</li>
+            <li>При необходимости включите <code>Сначала подписаться</code> (если чат стримера требует подписку для отправки сообщения).</li>
+            <li>Задайте <code>Задержку между сообщениями, сек</code>.</li>
+            <li>Нажмите <code>Отправить</code>, начнётся отправка сообщений с ваших аккаунтов в чат стримера.</li>
+          </ol>
+
+          <p>Кнопка <code>Подписаться с этих аккаунтов</code> оформляет подписку на канал с отмеченных аккаунтов. Если аккаунт не подписан или канал ограничивает чат для новых подписчиков, справа от аккаунта появляется отметка «Нужна подписка» или таймер ожидания (после таймера можно будет писать в чат).</p>
+        </section>
+
+        <section class="docs-section" id="follow" hidden>
+          <h2>Накрутка подписчиков</h2>
+          <p>Оформляет подписки на канал с ваших аккаунтов.</p>
+
+          <h3>Запуск</h3>
+          <ol class="steps">
+            <li>Убедитесь, что API-ключ Metasnode подключён и баланс трафика положительный.</li>
+            <li>Откройте раздел <code>Накрутка подписчиков</code>.</li>
+            <li>В поле <code>Ник или ссылка</code> укажите канал.</li>
+            <li>В поле <code>Подписок</code> задайте число новых подписок, в поле <code>Потоков</code> укажите количество одновременных браузеров, которые будут накручивать подписчиков (чем больше потоков, тем выше потребление ресурсов ПК).</li>
+            <li>Нажмите <code>Подписаться</code>.</li>
+          </ol>
+          <figure class="shot">
+            <img src="assets/docs/follow-page.png" alt="Страница Накрутка подписчиков с полями Ник или ссылка, Подписок, Потоков и кнопкой Подписаться">
+          </figure>
+          <p class="footnote">Ошибка <code>requires challenge (phone-verification)</code> означает, что аккаунт требует верификацию с помощью номера телефона.</p>
+        </section>
+
+        <section class="docs-section" id="autoreg" hidden>
+          <h2>Авторегер</h2>
+          <p>Создаёт аккаунты Twitch. Для создания аккаунтов требуются почты Rambler с подключённым IMAP.</p>
+
+          <h3>Файл почт</h3>
+          <p>Текстовый файл <code>.txt</code>, по одной почте в строке:</p>
+          <div class="code-block">
+            <div class="code-block-head"><span>Пример файла почт</span><button type="button" class="btn small code-copy" data-copy="mail-format">Копировать</button></div>
+            <pre><code id="mail-format">example1@rambler.ru:parol123
+example2@rambler.ru:parol456</code></pre>
+          </div>
+          <ul>
+            <li>Формат: <code>email:пароль</code>.</li>
+            <li>Поддерживаются почты Rambler с подключённым IMAP.</li>
+          </ul>
+
+          <h3>Запуск</h3>
+          <ol class="steps">
+            <li>Откройте <code>Авторегер</code> и укажите путь к файлу почт <code>.txt</code> в поле <code>Файл с почтами</code>.</li>
+            <li>В поле <code>Аккаунтов</code> задайте количество регистрируемых аккаунтов.</li>
+            <li>В поле <code>Потоков</code> укажите число одновременных регистраций.</li>
+            <li>Нажмите <code>Зарегистрировать</code>.</li>
+          </ol>
+        </section>
+
+        <section class="docs-section" id="tokencheck" hidden>
+          <h2>Чекер токенов</h2>
+          <p>Проверяет OAuth-токены Twitch и делит их на валидные и невалидные.</p>
+
+          <h3>Файл токенов</h3>
+          <p>Для начала проверки нужен текстовый файл <code>.txt</code> с токенами по одному в строке.</p>
+          <div class="code-block">
+            <div class="code-block-head"><span>Пример файла токенов</span></div>
+            <pre><code id="tokens-format">abcdef1234567890abcdef1234567890
+gbc1def1234567890abcdef1234567891
+b2cdef1234567890abcdef1234567892</code></pre>
+          </div>
+
+          <h3>Запуск</h3>
+          <ol class="steps">
+            <li>Откройте <code>Чекер токенов</code> и укажите файл в поле <code>Текстовый файл с токенами</code>.</li>
+            <li>В поле <code>Потоков</code> задайте, сколько браузеров одновременно будут проверять токены.</li>
+            <li>Нажмите <code>Проверить</code>.</li>
+          </ol>
+          <p>После завершения возле ярлыка программы создаются <code>goods.txt</code> (валидные токены) и <code>bads.txt</code> (нерабочие токены).</p>
+        </section>
+
+        <section class="docs-section" id="drops" hidden>
+          <h2>Twitch Drops</h2>
+          <p>Смотрит стримы для сбора Twitch Drops на выбранных кампаниях и аккаунтах.</p>
+
+          <h3>Кампании</h3>
+          <ol class="steps">
+            <li>Откройте <code>Twitch Drops</code> и перейдите на вкладку <code>Дропсы</code>. Для подгрузки кампаний нужно добавить хотя бы один рабочий аккаунт в раздел <code>Аккаунты</code>.</li>
+            <li>Нажмите <code>+</code> на карточке, чтобы добавить кампанию в фарм.</li>
+            <li>Добавленные кампании появляются в «Активные кампании» на вкладке <code>Главная</code>.</li>
+          </ol>
+
+          <h3>Выбор аккаунтов для фарма</h3>
+          <ol class="steps">
+            <li>
+              <p>Выберите, какие аккаунты будут забирать Twitch Drops, нажав на кнопку <code>+ Добавить</code>.</p>
+              <figure class="shot">
+                <img src="assets/docs/drops-home.png" alt="Главная вкладка Twitch Drops с кнопкой + Добавить">
+              </figure>
+              <figure class="shot">
+                <img src="assets/docs/drops-settings.png" alt="Окно Настройки запуска Twitch Drops с выбором аккаунтов и галочкой Ждать стрима">
+              </figure>
+            </li>
+            <li>
+              <p>Включите <code>Ждать стрима</code>, если аккаунт должен ждать выхода стримера в эфир, а не пропускать кампанию.</p>
+            </li>
+            <li>
+              <p>В счётчике «акк.» на карточке активной кампании задайте число выбранных аккаунтов.</p>
+              <figure class="shot">
+                <img src="assets/docs/drops-count.png" alt="Счётчик акк. на карточке активной кампании Twitch Drops">
+              </figure>
+            </li>
+          </ol>
+
+          <h3>Запуск</h3>
+          <p>Нажмите <code>Запустить</code>. Если есть активные стримы для выбранных кампаний, начнётся просмотр стрима с выбранных аккаунтов.</p>
+
+          <h3>Остальные вкладки</h3>
+          <ul>
+            <li><code>Готовые</code>: аккаунты с уже завершёнными кампаниями.</li>
+            <li><code>Инвентарь</code>: список всех аккаунтов. При нажатии на аккаунт идёт проверка, какие Twitch Drops он уже забрал, или прогресс сбора кампаний.</li>
+          </ul>
+        </section>
+
+        <section class="docs-section" id="accounts" hidden>
+          <h2>Аккаунты</h2>
+          <p>Сюда вы загружаете OAuth-токены для работы всех режимов.</p>
+
+          <h3>Добавление</h3>
+          <p>Вставьте токены в поле «OAuth токены» по одному в строке и нажмите <code>Добавить</code>.</p>
+        </section>
+
+        <section class="docs-section" id="proxies" hidden>
+          <h2>Прокси</h2>
+          <p>Все режимы работают через прокси Metasnode.</p>
+
+          <h3>API-ключ</h3>
+          <p>Зарегистрируйтесь на <a href="https://go.metasnode.com/eztwitch" data-external-url="https://go.metasnode.com/eztwitch">metasnode.com</a> и пополните баланс трафика. При нулевом балансе пополните счёт, скопируйте API-ключ на сайте в разделе «Профиль → API-ключ» и вставьте его в программу.</p>
+          <p>После того как вставите API-ключ, прокси подтянутся автоматически. Ничего менять не нужно, если вы не хотите разбираться в настройках прокси. Если вы «Продвинутый» пользователь, читайте ниже документацию к настройкам прокси.</p>
+
+          <h3>Параметры подключения (для продвинутых)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Поле</th><th>Назначение</th></tr></thead>
+              <tbody>
+                <tr><td>Шлюз</td><td>Франция, США, Сингапур (выберите ближайший к вашему месту проживания, тогда пинг к прокси будет меньше).</td></tr>
+                <tr><td>Страна</td><td>IP будет из выбранной страны.</td></tr>
+                <tr><td>Регион</td><td>Регион выбранной страны.</td></tr>
+                <tr><td>Город</td><td>Город внутри выбранной страны.</td></tr>
+                <tr><td>ASN</td><td>Провайдер.</td></tr>
+                <tr><td>Сессия</td><td><code>Sticky</code> держит один IP в течение заданного времени, <code>Rotating</code> меняет IP на каждом запросе.</td></tr>
+                <tr><td>Время жизни, мин</td><td>Длительность сессии <code>Sticky</code>.</td></tr>
+                <tr><td>Протокол</td><td><code>HTTP</code> или <code>SOCKS5</code>.</td></tr>
+                <tr><td>OS</td><td>IP-адреса устройств с выбранной операционной системой.</td></tr>
+                <tr><td>UDP</td><td>Необходим для стабильной работы голосовых и видеозвонков, онлайн-игр. Без него эти сервисы могут работать с ошибками или быть недоступны.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="docs-section" id="errors" hidden>
+          <h2>Ошибки и решения</h2>
+          <div class="note">
+            <p><strong>Проблема:</strong> Не все аккаунты засчитываются в зрители твича</p>
+            <p><strong>Решение:</strong> Некоторые аккаунты не идут в статистику зрителей на стриме, поменяйте аккаунты</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Сообщение</th><th>Что сделать</th></tr></thead>
+              <tbody>
+                <tr><td>«API-ключ Metasnode не задан. Автоматические действия без прокси запрещены»</td><td>Откройте <code>Прокси</code> и вставьте API-ключ.</td></tr>
+                <tr><td>«На вашем прокси 0 МБ , работа не может продолжатся.»</td><td>Пополните баланс в кабинете Metasnode и нажмите <code>Подключить</code>.</td></tr>
+                <tr><td>«Неверный API-ключ.» / «Недостаточно трафика на API-ключе.»</td><td>Проверьте ключ и баланс в кабинете Metasnode.</td></tr>
+                <tr><td>«Сначала подключите прокси Metasnode» / «Недостаточно прокси с резервом. Обновите прокси»</td><td>Откройте <code>Прокси</code>, нажмите <code>Обновить</code>, затем <code>Подключить</code>; проверьте баланс.</td></tr>
+                <tr><td>«В пуле нет аккаунтов» / «Нет аккаунтов»</td><td>Добавьте токены в разделе <code>Аккаунты</code>.</td></tr>
+                <tr><td>«IMAP не принял почту» / «Invalid login or password»</td><td>Почтовый сервис должен быть Rambler с подключённым IMAP.</td></tr>
+                <tr><td>«Код из письма не пришёл»</td><td>Письмо Twitch не пришло за 180 секунд. Проверьте доступ к почте по IMAP или поменяйте почты.</td></tr>
+                <tr><td>«Код подтверждения не принят»</td><td>Авторегер повторит попытку на другом прокси.</td></tr>
+                <tr><td>«Kasada отклонила регистрацию»</td><td>Попытка повторится на другом прокси.</td></tr>
+                <tr><td>«requires challenge (phone-verification)»</td><td>Twitch требует привязанный телефон. Повторы по аккаунту прекращаются; используйте другой аккаунт или Twitch-канал.</td></tr>
+                <tr><td>«failed integrity check»</td><td>Twitch посчитал программу ботом. Сделайте попытку ещё раз.</td></tr>
+                <tr><td>«ruyijs named-pipe operation timed out»</td><td>Повторите запуск, обновите прокси и закройте программы, меняющие интернет-трафик. Также встречается на слабых ПК.</td></tr>
+                <tr><td>«превышен лимит 600 секунд, процесс остановлен»</td><td>Уменьшите число потоков или аккаунтов, обновите прокси и повторите.</td></tr>
+                <tr><td>«Сначала выберите канал» / «Введите ник или ссылку»</td><td>Заполните поле канала на странице режима.</td></tr>
+                <tr><td>«Добавь кампании во вкладке „Дропсы“»</td><td>Добавьте кампании на вкладке <code>Дропсы</code> кнопкой <code>+</code>.</td></tr>
+                <tr><td>«Выберите аккаунты для фарма»</td><td>Отметьте аккаунты в настройках запуска Drops.</td></tr>
+                <tr><td>«Укажи количество аккаунтов для кампаний»</td><td>Увеличьте счётчик «акк.» на карточке активной кампании.</td></tr>
+                <tr><td>«Файл с почтами должен быть .txt» / «В файле нет токенов»</td><td>Укажите файл <code>.txt</code> и проверьте формат строк.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+  <script src="docs.js"></script>
+</body>
+</html>
